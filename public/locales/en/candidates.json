@@ -1,0 +1,87 @@
+{
+  "title": "Job Applicants",
+  "subtitle": "Review and manage job applications",
+  "management": {
+    "title": "Candidate Management",
+    "subtitle": "Review and manage job applications",
+    "searchCandidates": "Search candidates...",
+    "filterCandidates": "Filter candidates",
+    "exportCandidates": "Export",
+    "noCandidatesFound": "No candidates found",
+    "noCandidatesDesc": "Try adjusting your search criteria.",
+    "noApplications": "No applications received yet."
+  },
+  "tabs": {
+    "all": "All ({{count}})",
+    "applied": "Applied ({{count}})",
+    "reviewed": "Reviewed ({{count}})",
+    "shortlisted": "Shortlisted ({{count}})",
+    "interview": "Interview ({{count}})",
+    "hired": "Hired ({{count}})",
+    "rejected": "Rejected ({{count}})"
+  },
+  "actions": {
+    "view": "View",
+    "shortlist": "Shortlist",
+    "reject": "Reject",
+    "schedule": "Schedule",
+    "hire": "Hire",
+    "download": "Download",
+    "contact": "Contact",
+    "accept": "Accept",
+    "accepting": "Accepting...",
+    "rejecting": "Rejecting...",
+    "viewProfile": "View Profile",
+    "scheduleInterview": "Schedule Interview",
+    "sendMessage": "Send Message",
+    "downloadCV": "Download CV",
+    "addNote": "Add Note",
+    "viewApplication": "View Application",
+    "contactCandidate": "Contact Candidate"
+  },
+  "details": {
+    "appliedFor": "Applied for: {{position}}",
+    "experience": "{{years}} experience",
+    "trustScore": "Trust: {{score}}%",
+    "matchScore": "Match: {{score}}%",
+    "appliedOn": "Applied {{date}}",
+    "moreSkills": "+{{count}} more"
+  },
+  "status": {
+    "open": "Open",
+    "closed": "Closed",
+    "applied": "Applied",
+    "reviewed": "Reviewed", 
+    "shortlisted": "Shortlisted",
+    "interview": "Interview",
+    "hired": "Hired",
+    "rejected": "Rejected",
+    "archived": "Archived"
+  },
+  "search": {
+    "placeholder": "Search candidates by name, email, or skills...",
+    "noResults": "No candidates found",
+    "candidatesFound": "{{count}} candidates found"
+  },
+  "messages": {
+    "shortlistSuccess": "Candidate shortlisted successfully",
+    "rejectSuccess": "Candidate rejected successfully",
+    "hireSuccess": "Candidate hired successfully",
+    "messageSuccess": "Message sent successfully",
+    "noteAdded": "Note added successfully"
+  },
+  "export": {
+    "title": "Export",
+    "exporting": "Exporting...",
+    "exportSuccess": "Export successful",
+    "exportFailed": "Export failed",
+    "noDataToExport": "No data to export",
+    "noDataDescription": "Please ensure there are candidates to export.",
+    "formats": {
+      "csv": "CSV",
+      "xlsx": "Excel (XLSX)",
+      "json": "JSON"
+    },
+    "exportAs": "Export as {{format}}"
+  }
+} 

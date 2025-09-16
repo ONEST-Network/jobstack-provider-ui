@@ -1,0 +1,520 @@
+/* Leaflet CSS - must be imported first */
+@import 'leaflet/dist/leaflet.css';
+@import 'leaflet.markercluster/dist/MarkerCluster.css';
+@import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Google Maps container styling - CRITICAL for map rendering */
+.google-maps-container {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 400px !important;
+  position: relative !important;
+  background-color: #f0f0f0;
+}
+
+.google-maps-container > div {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Ensure Google Maps controls are properly styled */
+.gm-style {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+.gm-style-iw {
+  border-radius: 8px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.gm-style-iw-c {
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+.gm-style-iw-d {
+  overflow: hidden !important;
+}
+
+/* Google Maps loading styles */
+.google-maps-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  background-color: #f8f9fa;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+/* Map container ensures proper dimensions */
+.map-container {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  min-height: 400px;
+}
+
+.map-container .google-maps-container,
+.map-container .leaflet-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Custom popup styling for better mobile experience */
+.leaflet-popup {
+  margin-bottom: 15px !important;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  background: white !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 12px !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+.leaflet-popup-tip-container {
+  margin-top: -1px !important;
+}
+
+.leaflet-popup-tip {
+  background: white !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Custom popup class for additional styling */
+.custom-popup .leaflet-popup-content-wrapper {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%) !important;
+}
+
+.custom-popup .leaflet-popup-content {
+  background: transparent !important;
+}
+
+/* Ensure markers are always visible above popups */
+.custom-marker {
+  z-index: 1001 !important;
+}
+
+/* Custom popup styling to ensure it doesn't cover markers */
+.custom-popup .leaflet-popup-content-wrapper {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e5e7eb;
+}
+
+.custom-popup .leaflet-popup-tip {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-top: none;
+  border-left: none;
+}
+
+/* Mobile-specific popup improvements */
+@media (max-width: 768px) {
+  .leaflet-popup {
+    margin-bottom: 20px !important;
+  }
+  
+  .leaflet-popup-content-wrapper {
+    max-width: 280px !important;
+    min-width: 240px !important;
+    border-radius: 16px !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  .leaflet-popup-content {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+  }
+  
+  /* Ensure popup doesn't get cut off on mobile */
+  .leaflet-popup {
+    z-index: 10000 !important;
+  }
+  
+  /* Better touch targets for close buttons */
+  .leaflet-popup-content button {
+    min-width: 32px !important;
+    min-height: 32px !important;
+    font-size: 18px !important;
+  }
+  
+  /* Improve marker touch targets */
+  .custom-marker {
+    min-width: 32px !important;
+    min-height: 32px !important;
+  }
+  
+  /* Better cluster touch targets */
+  .custom-cluster {
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+  
+  /* Ensure popups are properly positioned on mobile */
+  .leaflet-popup-tip {
+    width: 16px !important;
+    height: 8px !important;
+  }
+  
+  /* Improve popup positioning */
+  .leaflet-popup-content-wrapper {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  
+  /* Better scrolling for long popup content */
+  .leaflet-popup-content {
+    max-height: 60vh !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+}
+
+/* Additional mobile improvements for very small screens */
+@media (max-width: 480px) {
+  .leaflet-popup-content-wrapper {
+    max-width: 260px !important;
+    min-width: 220px !important;
+  }
+  
+  .leaflet-popup-content {
+    font-size: 13px !important;
+    padding: 8px !important;
+  }
+  
+  /* Smaller but still touchable buttons */
+  .leaflet-popup-content button {
+    min-width: 28px !important;
+    min-height: 28px !important;
+    font-size: 16px !important;
+  }
+}
+
+/* Ensure popups are always visible and properly positioned */
+.leaflet-popup {
+  z-index: 1000 !important;
+}
+
+.leaflet-popup-close-button {
+  display: none !important; /* We're using custom close buttons */
+}
+
+/* Animation for popup appearance */
+.leaflet-popup {
+  animation: popupFadeIn 0.3s ease-out;
+}
+
+@keyframes popupFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    /* Prevent horizontal scroll on mobile */
+    overflow-x: hidden;
+    /* Improve touch scrolling */
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Mobile-specific improvements */
+@media (max-width: 768px) {
+  /* Improve touch targets */
+  input[type="text"], 
+  input[type="email"], 
+  input[type="password"], 
+  textarea, 
+  select {
+    font-size: 16px !important; /* Prevents zoom on iOS */
+    min-height: 44px; /* Better touch target */
+  }
+
+  /* iOS Safari dropdown menu fixes */
+  [data-slot="dropdown-menu-trigger"],
+  .dropdown-toggle {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation !important;
+    cursor: pointer !important;
+  }
+
+  [data-slot="dropdown-menu-content"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  [data-slot="dropdown-menu-item"] {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    cursor: pointer;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Force iOS Safari to recognize buttons as clickable */
+  button {
+    cursor: pointer !important;
+    touch-action: manipulation !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Larger buttons for mobile */
+  button, 
+  .btn {
+    min-height: 44px;
+    padding: 12px 16px;
+  }
+
+  /* Container improvements */
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* Card improvements */
+  .card {
+    margin-bottom: 16px;
+  }
+
+  /* Dropdown improvements */
+  .dropdown-menu {
+    min-width: 200px;
+  }
+
+  /* Sheet improvements */
+  .sheet-content {
+    padding: 16px;
+  }
+
+  /* Map view mobile improvements */
+  .map-container {
+    height: 70vh !important;
+  }
+
+  /* Map controls positioning */
+  .map-controls {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 1000;
+  }
+
+  /* Map search card */
+  .map-search-card {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    z-index: 1000;
+  }
+
+  /* Map applicant card */
+  .map-applicant-card {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+    z-index: 1000;
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+
+  /* Ensure action buttons are properly sized */
+  .map-action-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .map-action-buttons button {
+    flex: 1;
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  /* Improve map popup readability */
+  .leaflet-popup-content {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .leaflet-popup-content h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  .leaflet-popup-content p {
+    margin-bottom: 8px;
+  }
+
+  /* Better spacing for mobile */
+  .map-applicant-info {
+    padding: 12px;
+  }
+
+  .map-applicant-info h4 {
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+
+  .map-applicant-info p {
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  /* Skills display */
+  .map-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 8px;
+  }
+
+  .map-skills .badge {
+    font-size: 12px;
+    padding: 2px 6px;
+  }
+}
